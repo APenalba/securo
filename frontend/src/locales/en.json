@@ -2399,17 +2399,21 @@
       "colCost": "Cost",
       "colGain": "Gain",
       "notConverted": "not converted",
-      "unitsShort": "{{units}} units sold weren't in the recorded history",
-      "lot": "{{date}} · {{units}} units · {{cost}}",
+      "unitsShort": "Sold {{units}} more than the recorded history holds.",
+      "lot": "Bought {{date}}: {{units}} for {{cost}}",
       "unknownDate": "unknown date",
       "manual": "Entered manually",
-      "totals": "Total ({{currency}})",
-      "totalsIn": "In {{currency}}",
+      "totals": "Total in {{currency}}",
       "unconvertedNote": "Sales that couldn't be converted are left out of the totals above: {{count}}.",
-      "excludedSynced": "Synced holdings with no trade history, whose sales can't be computed: {{count}}.",
+      "excludedSynced": "Synced holdings with no trade history, so any sales of them aren't in this report: {{count}}.",
       "empty": "No sales in {{year}}",
       "loadError": "Couldn't load the report.",
-      "disclaimer": "For information only, not tax advice. It doesn't apply the two-month repurchase rule or any other local rule, so check the figures against the rules that apply to you."
+      "disclaimer": "For information only, not tax advice. It doesn't apply the two-month repurchase rule or any other local rule, so check the figures against the rules that apply to you.",
+      "salesIn": "Sales in {{currency}}",
+      "lotNoUnits": "Bought {{date}} for {{cost}}",
+      "excludedNoCost": "Holdings sold in {{year}} with no purchase price, left out of this report: {{count}}.",
+      "rateApproximate": "Converted at the rate of the nearest stored date",
+      "approximateNote": "Sales converted at the rate of the nearest stored date, as no rate was stored for the day: {{count}}."
     }
   },
   "reports": {

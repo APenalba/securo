@@ -2782,6 +2782,8 @@ export interface RealizedSale {
   gain_primary: string | null
   converted: boolean
   from_ledger: boolean
+  // The rate came from the nearest stored date, not the day itself.
+  rate_approximate: boolean
   lots: RealizedLot[]
 }
 
@@ -2806,4 +2808,6 @@ export interface RealizedGainsReport {
   currency_totals: RealizedCurrencyTotal[]
   years: number[]
   excluded_synced: number
+  excluded_no_cost: number
+  approximate_count: number
 }

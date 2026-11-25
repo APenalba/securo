@@ -2506,17 +2506,21 @@
       "colCost": "Koszt",
       "colGain": "Zysk",
       "notConverted": "nieprzeliczono",
-      "unitsShort": "{{units}} sprzedanych jednostek nie było w zapisanej historii",
-      "lot": "{{date}} · {{units}} jedn. · {{cost}}",
+      "unitsShort": "Sprzedano o {{units}} więcej, niż zawiera zapisana historia.",
+      "lot": "Kupiono {{date}}: {{units}} za {{cost}}",
       "unknownDate": "nieznana data",
       "manual": "Wpisano ręcznie",
-      "totals": "Razem ({{currency}})",
-      "totalsIn": "W {{currency}}",
+      "totals": "Razem w {{currency}}",
       "unconvertedNote": "Sprzedaże, których nie udało się przeliczyć, nie wchodzą do sum powyżej: {{count}}.",
-      "excludedSynced": "Zsynchronizowane pozycje bez historii transakcji, których sprzedaży nie da się obliczyć: {{count}}.",
+      "excludedSynced": "Synchronizowane pozycje bez historii transakcji, więc ich ewentualne sprzedaże nie są w tym raporcie: {{count}}.",
       "empty": "Brak sprzedaży w {{year}}",
       "loadError": "Nie udało się wczytać raportu.",
-      "disclaimer": "Tylko informacyjnie, to nie jest doradztwo podatkowe. Nie stosuje reguły odkupu w ciągu dwóch miesięcy ani innych przepisów lokalnych; sprawdź kwoty według zasad, które Cię dotyczą."
+      "disclaimer": "Tylko informacyjnie, to nie jest doradztwo podatkowe. Nie stosuje reguły odkupu w ciągu dwóch miesięcy ani innych przepisów lokalnych; sprawdź kwoty według zasad, które Cię dotyczą.",
+      "salesIn": "Sprzedaże w {{currency}}",
+      "lotNoUnits": "Kupiono {{date}} za {{cost}}",
+      "excludedNoCost": "Pozycje sprzedane w {{year}} bez ceny zakupu, pominięte w tym raporcie: {{count}}.",
+      "rateApproximate": "Przeliczono po kursie z najbliższej zapisanej daty",
+      "approximateNote": "Sprzedaże przeliczone po kursie z najbliższej zapisanej daty, bo dla tego dnia nie zapisano kursu: {{count}}."
     }
   },
   "reports": {

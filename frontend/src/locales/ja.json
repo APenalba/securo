@@ -2399,17 +2399,21 @@
       "colCost": "取得原価",
       "colGain": "損益",
       "notConverted": "未換算",
-      "unitsShort": "売却した{{units}}単位が記録済みの履歴にありませんでした",
-      "lot": "{{date}} · {{units}}単位 · {{cost}}",
+      "unitsShort": "記録された履歴にある数量より{{units}}多く売却されました。",
+      "lot": "{{date}}に購入: {{units}}、{{cost}}",
       "unknownDate": "日付不明",
       "manual": "手入力",
-      "totals": "合計({{currency}})",
-      "totalsIn": "{{currency}}建て",
+      "totals": "{{currency}}合計",
       "unconvertedNote": "換算できなかった売却は上の合計に含まれていません: {{count}}件。",
-      "excludedSynced": "取引履歴のない同期済み銘柄(売却を計算できません): {{count}}件。",
+      "excludedSynced": "取引履歴のない同期済み保有分のため、その売却がある場合もこのレポートには含まれません: {{count}}件。",
       "empty": "{{year}}年の売却はありません",
       "loadError": "レポートを読み込めませんでした。",
-      "disclaimer": "情報提供のみを目的としており、税務アドバイスではありません。2か月以内の買い戻しルールやその他の現地ルールは適用していないため、数値はご自身に適用されるルールで確認してください。"
+      "disclaimer": "情報提供のみを目的としており、税務アドバイスではありません。2か月以内の買い戻しルールやその他の現地ルールは適用していないため、数値はご自身に適用されるルールで確認してください。",
+      "salesIn": "{{currency}}での売却",
+      "lotNoUnits": "{{date}}に{{cost}}で購入",
+      "excludedNoCost": "{{year}}年に売却された購入価格のない保有分は、このレポートから除外されています: {{count}}件。",
+      "rateApproximate": "保存されている最も近い日付のレートで換算",
+      "approximateNote": "当日のレートが保存されていないため、保存されている最も近い日付のレートで換算した売却: {{count}}件。"
     }
   },
   "reports": {

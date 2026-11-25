@@ -2401,17 +2401,21 @@
       "colCost": "Kosten",
       "colGain": "Winst",
       "notConverted": "niet omgerekend",
-      "unitsShort": "{{units}} verkochte eenheden stonden niet in de vastgelegde historie",
-      "lot": "{{date}} · {{units}} eenheden · {{cost}}",
+      "unitsShort": "{{units}} meer verkocht dan de vastgelegde historie bevat.",
+      "lot": "Gekocht op {{date}}: {{units}} voor {{cost}}",
       "unknownDate": "onbekende datum",
       "manual": "Handmatig ingevoerd",
-      "totals": "Totaal ({{currency}})",
-      "totalsIn": "In {{currency}}",
+      "totals": "Totaal in {{currency}}",
       "unconvertedNote": "Verkopen die niet konden worden omgerekend, zijn uitgesloten van de totalen hierboven: {{count}}.",
-      "excludedSynced": "Gesynchroniseerde posities zonder transactiehistorie, waarvan de verkopen niet te berekenen zijn: {{count}}.",
+      "excludedSynced": "Gesynchroniseerde posities zonder transactiegeschiedenis, dus eventuele verkopen ervan staan niet in dit rapport: {{count}}.",
       "empty": "Geen verkopen in {{year}}",
       "loadError": "Het rapport kon niet worden geladen.",
-      "disclaimer": "Alleen ter informatie, geen belastingadvies. De terugkoopregel van twee maanden en andere lokale regels worden niet toegepast; controleer de cijfers aan de hand van de regels die voor jou gelden."
+      "disclaimer": "Alleen ter informatie, geen belastingadvies. De terugkoopregel van twee maanden en andere lokale regels worden niet toegepast; controleer de cijfers aan de hand van de regels die voor jou gelden.",
+      "salesIn": "Verkopen in {{currency}}",
+      "lotNoUnits": "Gekocht op {{date}} voor {{cost}}",
+      "excludedNoCost": "In {{year}} verkochte posities zonder aankoopprijs, weggelaten uit dit rapport: {{count}}.",
+      "rateApproximate": "Omgerekend tegen de koers van de dichtstbijzijnde opgeslagen datum",
+      "approximateNote": "Verkopen omgerekend tegen de koers van de dichtstbijzijnde opgeslagen datum, omdat er voor die dag geen koers was opgeslagen: {{count}}."
     }
   },
   "reports": {

@@ -2408,17 +2408,21 @@
       "colCost": "Costo",
       "colGain": "Guadagno",
       "notConverted": "non convertito",
-      "unitsShort": "{{units}} quote vendute non erano nello storico registrato",
-      "lot": "{{date}} · {{units}} quote · {{cost}}",
+      "unitsShort": "Vendute {{units}} in più di quante ne contiene lo storico registrato.",
+      "lot": "Acquistato il {{date}}: {{units}} per {{cost}}",
       "unknownDate": "data sconosciuta",
       "manual": "Inserita a mano",
-      "totals": "Totale ({{currency}})",
-      "totalsIn": "In {{currency}}",
+      "totals": "Totale in {{currency}}",
       "unconvertedNote": "Le vendite che non è stato possibile convertire sono escluse dai totali sopra: {{count}}.",
-      "excludedSynced": "Posizioni sincronizzate senza storico delle operazioni, di cui non si possono calcolare le vendite: {{count}}.",
+      "excludedSynced": "Posizioni sincronizzate senza storico delle operazioni, quindi le loro eventuali vendite non sono in questo rapporto: {{count}}.",
       "empty": "Nessuna vendita nel {{year}}",
       "loadError": "Impossibile caricare il report.",
-      "disclaimer": "Solo a scopo informativo, non è consulenza fiscale. Non applica la regola del riacquisto entro due mesi né altre norme locali; verifica i valori con le regole che ti riguardano."
+      "disclaimer": "Solo a scopo informativo, non è consulenza fiscale. Non applica la regola del riacquisto entro due mesi né altre norme locali; verifica i valori con le regole che ti riguardano.",
+      "salesIn": "Vendite in {{currency}}",
+      "lotNoUnits": "Acquistato il {{date}} per {{cost}}",
+      "excludedNoCost": "Posizioni vendute nel {{year}} senza prezzo d'acquisto, escluse da questo rapporto: {{count}}.",
+      "rateApproximate": "Convertito al cambio della data memorizzata più vicina",
+      "approximateNote": "Vendite convertite al cambio della data memorizzata più vicina, perché per quel giorno non c'era un cambio memorizzato: {{count}}."
     }
   },
   "reports": {

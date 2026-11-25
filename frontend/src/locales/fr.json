@@ -2408,17 +2408,21 @@
       "colCost": "Coût",
       "colGain": "Gain",
       "notConverted": "non converti",
-      "unitsShort": "{{units}} unités vendues ne figuraient pas dans l'historique enregistré",
-      "lot": "{{date}} · {{units}} unités · {{cost}}",
+      "unitsShort": "{{units}} vendues de plus que l'historique enregistré n'en contient.",
+      "lot": "Acheté le {{date}} : {{units}} pour {{cost}}",
       "unknownDate": "date inconnue",
       "manual": "Saisie manuellement",
-      "totals": "Total ({{currency}})",
-      "totalsIn": "En {{currency}}",
+      "totals": "Total en {{currency}}",
       "unconvertedNote": "Les ventes qui n'ont pas pu être converties sont exclues des totaux ci-dessus : {{count}}.",
-      "excludedSynced": "Positions synchronisées sans historique d'opérations, dont les ventes ne peuvent pas être calculées : {{count}}.",
+      "excludedSynced": "Positions synchronisées sans historique d'opérations, donc leurs éventuelles ventes ne figurent pas dans ce rapport : {{count}}.",
       "empty": "Aucune vente en {{year}}",
       "loadError": "Impossible de charger le rapport.",
-      "disclaimer": "À titre informatif uniquement, ce n'est pas un conseil fiscal. Il n'applique pas la règle de rachat sous deux mois ni d'autres règles locales ; vérifiez les chiffres selon les règles qui vous concernent."
+      "disclaimer": "À titre informatif uniquement, ce n'est pas un conseil fiscal. Il n'applique pas la règle de rachat sous deux mois ni d'autres règles locales ; vérifiez les chiffres selon les règles qui vous concernent.",
+      "salesIn": "Ventes en {{currency}}",
+      "lotNoUnits": "Acheté le {{date}} pour {{cost}}",
+      "excludedNoCost": "Positions vendues en {{year}} sans prix d'achat, exclues de ce rapport : {{count}}.",
+      "rateApproximate": "Converti au taux de la date enregistrée la plus proche",
+      "approximateNote": "Ventes converties au taux de la date enregistrée la plus proche, faute de taux enregistré pour le jour : {{count}}."
     }
   },
   "reports": {

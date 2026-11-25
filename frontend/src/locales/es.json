@@ -2408,17 +2408,21 @@
       "colCost": "Coste",
       "colGain": "Ganancia",
       "notConverted": "sin convertir",
-      "unitsShort": "{{units}} unidades vendidas no estaban en el historial registrado",
-      "lot": "{{date}} · {{units}} unidades · {{cost}}",
+      "unitsShort": "Se vendieron {{units}} más de las que recoge el historial registrado.",
+      "lot": "Comprado el {{date}}: {{units}} por {{cost}}",
       "unknownDate": "fecha desconocida",
       "manual": "Introducida a mano",
-      "totals": "Total ({{currency}})",
-      "totalsIn": "En {{currency}}",
+      "totals": "Total en {{currency}}",
       "unconvertedNote": "Las ventas que no se han podido convertir quedan fuera de los totales de arriba: {{count}}.",
-      "excludedSynced": "Posiciones sincronizadas sin historial de operaciones, cuyas ventas no se pueden calcular: {{count}}.",
+      "excludedSynced": "Posiciones sincronizadas sin historial de operaciones, por lo que sus posibles ventas no figuran en este informe: {{count}}.",
       "empty": "Sin ventas en {{year}}",
       "loadError": "No se pudo cargar el informe.",
-      "disclaimer": "Solo informativo, no es asesoramiento fiscal. No aplica la regla de recompra de dos meses ni otras normas locales, así que contrasta las cifras con las normas que te afecten."
+      "disclaimer": "Solo informativo, no es asesoramiento fiscal. No aplica la regla de recompra de dos meses ni otras normas locales, así que contrasta las cifras con las normas que te afecten.",
+      "salesIn": "Ventas en {{currency}}",
+      "lotNoUnits": "Comprado el {{date}} por {{cost}}",
+      "excludedNoCost": "Posiciones vendidas en {{year}} sin precio de compra, excluidas de este informe: {{count}}.",
+      "rateApproximate": "Convertido al tipo de la fecha almacenada más cercana",
+      "approximateNote": "Ventas convertidas al tipo de la fecha almacenada más cercana, por no haber tipo guardado para ese día: {{count}}."
     }
   },
   "reports": {

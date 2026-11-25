@@ -2399,17 +2399,21 @@
       "colCost": "Költség",
       "colGain": "Nyereség",
       "notConverted": "nincs átváltva",
-      "unitsShort": "{{units}} eladott darab nem szerepelt a rögzített előzményekben",
-      "lot": "{{date}} · {{units}} db · {{cost}}",
+      "unitsShort": "{{units}} egységgel többet adtak el, mint amennyit a rögzített előzmények tartalmaznak.",
+      "lot": "Vásárolva {{date}}: {{units}} {{cost}} áron",
       "unknownDate": "ismeretlen dátum",
       "manual": "Kézzel megadva",
-      "totals": "Összesen ({{currency}})",
-      "totalsIn": "{{currency}} pénznemben",
+      "totals": "Összesen {{currency}}-ban",
       "unconvertedNote": "Az át nem váltható eladások kimaradnak a fenti összesítésből: {{count}}.",
-      "excludedSynced": "Szinkronizált pozíciók kereskedési előzmények nélkül, amelyek eladásai nem számíthatók ki: {{count}}.",
+      "excludedSynced": "Szinkronizált pozíciók ügyletelőzmények nélkül, ezért esetleges eladásaik nem szerepelnek ebben a jelentésben: {{count}}.",
       "empty": "Nincs eladás ebben az évben: {{year}}",
       "loadError": "A kimutatást nem sikerült betölteni.",
-      "disclaimer": "Csak tájékoztató jellegű, nem adótanácsadás. Nem alkalmazza a kéthónapos visszavásárlási szabályt és más helyi szabályokat; ellenőrizd az összegeket a rád vonatkozó szabályok szerint."
+      "disclaimer": "Csak tájékoztató jellegű, nem adótanácsadás. Nem alkalmazza a kéthónapos visszavásárlási szabályt és más helyi szabályokat; ellenőrizd az összegeket a rád vonatkozó szabályok szerint.",
+      "salesIn": "Eladások {{currency}}-ban",
+      "lotNoUnits": "Vásárolva {{date}}: {{cost}}",
+      "excludedNoCost": "{{year}}-ben eladott pozíciók vételár nélkül, kihagyva ebből a jelentésből: {{count}}.",
+      "rateApproximate": "A legközelebbi tárolt dátum árfolyamán átváltva",
+      "approximateNote": "A legközelebbi tárolt dátum árfolyamán átváltott eladások, mert arra a napra nem volt tárolt árfolyam: {{count}}."
     }
   },
   "reports": {

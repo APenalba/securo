@@ -2533,17 +2533,21 @@
       "colCost": "Náklady",
       "colGain": "Zisk",
       "notConverted": "neprepočítané",
-      "unitsShort": "{{units}} predaných jednotiek nebolo v zaznamenanej histórii",
-      "lot": "{{date}} · {{units}} jedn. · {{cost}}",
+      "unitsShort": "Predaných o {{units}} viac, než obsahuje zaznamenaná história.",
+      "lot": "Kúpené {{date}}: {{units}} za {{cost}}",
       "unknownDate": "neznámy dátum",
       "manual": "Zadané ručne",
-      "totals": "Spolu ({{currency}})",
-      "totalsIn": "V {{currency}}",
+      "totals": "Spolu v {{currency}}",
       "unconvertedNote": "Predaje, ktoré sa nepodarilo prepočítať, sú zo súčtov vyššie vynechané: {{count}}.",
-      "excludedSynced": "Synchronizované pozície bez histórie obchodov, ktorých predaje sa nedajú vypočítať: {{count}}.",
+      "excludedSynced": "Synchronizované pozície bez histórie obchodov, takže ich prípadné predaje v tomto prehľade nie sú: {{count}}.",
       "empty": "Žiadne predaje v roku {{year}}",
       "loadError": "Prehľad sa nepodarilo načítať.",
-      "disclaimer": "Len informatívne, nejde o daňové poradenstvo. Neuplatňuje pravidlo spätného nákupu do dvoch mesiacov ani iné miestne pravidlá; údaje si overte podľa pravidiel, ktoré sa vás týkajú."
+      "disclaimer": "Len informatívne, nejde o daňové poradenstvo. Neuplatňuje pravidlo spätného nákupu do dvoch mesiacov ani iné miestne pravidlá; údaje si overte podľa pravidiel, ktoré sa vás týkajú.",
+      "salesIn": "Predaje v {{currency}}",
+      "lotNoUnits": "Kúpené {{date}} za {{cost}}",
+      "excludedNoCost": "Pozície predané v roku {{year}} bez nákupnej ceny, vynechané z tohto prehľadu: {{count}}.",
+      "rateApproximate": "Prepočítané kurzom z najbližšieho uloženého dátumu",
+      "approximateNote": "Predaje prepočítané kurzom z najbližšieho uloženého dátumu, pretože pre daný deň nebol uložený kurz: {{count}}."
     }
   },
   "reports": {

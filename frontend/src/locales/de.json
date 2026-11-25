@@ -2400,17 +2400,21 @@
       "colCost": "Kosten",
       "colGain": "Gewinn",
       "notConverted": "nicht umgerechnet",
-      "unitsShort": "{{units}} verkaufte Stück fehlten im erfassten Verlauf",
-      "lot": "{{date}} · {{units}} Stück · {{cost}}",
+      "unitsShort": "{{units}} mehr verkauft, als die erfasste Historie enthält.",
+      "lot": "Gekauft am {{date}}: {{units}} für {{cost}}",
       "unknownDate": "Datum unbekannt",
       "manual": "Manuell erfasst",
-      "totals": "Summe ({{currency}})",
-      "totalsIn": "In {{currency}}",
+      "totals": "Summe in {{currency}}",
       "unconvertedNote": "Verkäufe, die nicht umgerechnet werden konnten, fehlen in den Summen oben: {{count}}.",
-      "excludedSynced": "Synchronisierte Positionen ohne Handelsverlauf, deren Verkäufe sich nicht berechnen lassen: {{count}}.",
+      "excludedSynced": "Synchronisierte Positionen ohne Handelshistorie, daher fehlen ihre etwaigen Verkäufe in diesem Bericht: {{count}}.",
       "empty": "Keine Verkäufe in {{year}}",
       "loadError": "Der Bericht konnte nicht geladen werden.",
-      "disclaimer": "Nur zur Information, keine Steuerberatung. Die Zwei-Monats-Regel beim Rückkauf und andere lokale Vorschriften werden nicht berücksichtigt; prüfe die Zahlen anhand der für dich geltenden Regeln."
+      "disclaimer": "Nur zur Information, keine Steuerberatung. Die Zwei-Monats-Regel beim Rückkauf und andere lokale Vorschriften werden nicht berücksichtigt; prüfe die Zahlen anhand der für dich geltenden Regeln.",
+      "salesIn": "Verkäufe in {{currency}}",
+      "lotNoUnits": "Gekauft am {{date}} für {{cost}}",
+      "excludedNoCost": "Im Jahr {{year}} verkaufte Positionen ohne Kaufpreis, in diesem Bericht nicht enthalten: {{count}}.",
+      "rateApproximate": "Zum Kurs des nächstgelegenen gespeicherten Datums umgerechnet",
+      "approximateNote": "Verkäufe, die zum Kurs des nächstgelegenen gespeicherten Datums umgerechnet wurden, weil für den Tag kein Kurs gespeichert war: {{count}}."
     }
   },
   "reports": {
