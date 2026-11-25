@@ -1,7 +1,7 @@
 import json
 import logging
 import uuid
-from typing import Optional
+from typing import Literal, Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
 from fastapi.responses import Response
@@ -38,7 +38,13 @@ from app.schemas.asset import (
     MarketSymbolMatch,
     MarketSymbolQuote,
 )
-from app.services import asset_import_service, asset_service, asset_transaction_service
+from app.schemas.realized_gains import RealizedGainsReport
+from app.services import (
+    asset_import_service,
+    asset_service,
+    asset_transaction_service,
+    realized_gains_service,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -253,6 +259,21 @@ async def list_workspace_transactions(
     Transactions tab."""
     return await asset_transaction_service.list_workspace_transactions(
         session, ctx.workspace.id, ticker=ticker, kind=kind, limit=limit
+    )
+
+
+@router.get("/realized-gains", response_model=RealizedGainsReport)
+async def realized_gains(
+    year: int = Query(..., ge=1900, le=2200),
+    method: Literal["fifo", "average"] = Query("fifo"),
+    ctx: WorkspaceContext = Depends(current_workspace),
+    session: AsyncSession = Depends(get_async_session),
+):
+    """Sales of a year with what the sold units cost and the gain, by FIFO or
+    average cost, replayed from the ledger."""
+    return await realized_gains_service.get_realized_gains(
+        session, ctx.workspace.id, year=year, method=method,
+        primary_currency=ctx.user.primary_currency,
     )
 
 
