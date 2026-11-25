@@ -97,6 +97,8 @@ import type {
   AssetOrderImport,
   AssetPriceRefreshResult,
   AssetTransaction,
+  RealizedGainsMethod,
+  RealizedGainsReport,
   AssetValue,
   MarketSymbolMatch,
   MarketSymbolQuote,
@@ -1697,6 +1699,10 @@ export const assets = {
   },
   allTransactions: async (params?: { ticker?: string; kind?: 'buy' | 'sell' }): Promise<AssetTransaction[]> => {
     const { data } = await api.get('/assets/transactions', { params })
+    return data
+  },
+  realizedGains: async (year: number, method: RealizedGainsMethod): Promise<RealizedGainsReport> => {
+    const { data } = await api.get('/assets/realized-gains', { params: { year, method } })
     return data
   },
   addTransaction: async (

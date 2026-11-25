@@ -2756,3 +2756,54 @@ export interface AppNotificationList {
   total: number
   unread_count: number
 }
+
+// Realized gains report (GET /api/assets/realized-gains). Money and units are
+// Decimal strings, as the API sends them.
+export interface RealizedLot {
+  acquired_on: string | null
+  units: string | null
+  cost: string
+  cost_primary: string | null
+}
+
+export interface RealizedSale {
+  asset_id: string
+  asset_name: string
+  ticker: string | null
+  currency: string
+  sold_on: string
+  units: string | null
+  units_short: string
+  proceeds: string
+  cost: string
+  gain: string
+  proceeds_primary: string | null
+  cost_primary: string | null
+  gain_primary: string | null
+  converted: boolean
+  from_ledger: boolean
+  lots: RealizedLot[]
+}
+
+export interface RealizedCurrencyTotal {
+  currency: string
+  proceeds: string
+  cost: string
+  gain: string
+}
+
+export type RealizedGainsMethod = 'fifo' | 'average'
+
+export interface RealizedGainsReport {
+  year: number
+  method: RealizedGainsMethod
+  primary_currency: string
+  sales: RealizedSale[]
+  proceeds_primary: string
+  cost_primary: string
+  gain_primary: string
+  unconverted_count: number
+  currency_totals: RealizedCurrencyTotal[]
+  years: number[]
+  excluded_synced: number
+}
