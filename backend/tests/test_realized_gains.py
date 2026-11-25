@@ -8,6 +8,7 @@ from decimal import Decimal
 
 import pytest
 import pytest_asyncio
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.asset import Asset
@@ -94,6 +95,28 @@ def test_fees(replay):
         _tx("sell", "4", "70", date(2026, 3, 1), fee="2", n=2),
     ])
     assert (sale.cost, sale.proceeds, sale.proceeds - sale.cost) == (D("202"), D("278"), D("76"))
+
+
+@pytest.mark.parametrize("replay", [replay_fifo, replay_average])
+def test_split_remainder_keeps_the_units_the_ledger_holds(replay):
+    # 1 + 2 units through a 3 -> 1 split: 0.333333 + 0.666666 rounds down to
+    # 0.999999, the ledger holds 1; the missing 0.000001 goes to the newest lot.
+    txs = [
+        _tx("buy", "1", "10", date(2025, 1, 1), n=1),
+        _tx("buy", "2", "10", date(2025, 2, 1), n=2),
+        _tx("split", "0", "0", date(2025, 3, 1), n=3, old=3, new=1),
+        _tx("sell", "1", "40", date(2026, 1, 1), n=4),
+    ]
+    (sale,) = replay(txs)
+    assert (sale.units, sale.units_short, sale.proceeds) == (D("1"), D("0"), D("40"))
+    assert sum((lot.units for lot in sale.lots), D("0")) == D("1")
+    # two sales of half the position
+    s1, s2 = replay(txs[:3] + [
+        _tx("sell", "0.5", "40", date(2026, 1, 1), n=4),
+        _tx("sell", "0.5", "40", date(2026, 2, 1), n=5),
+    ])
+    assert (s1.units_short, s2.units_short) == (D("0"), D("0"))
+    assert (s2.units, s2.proceeds) == (D("0.5"), D("20"))
 
 
 @pytest.mark.parametrize("replay", [replay_fifo, replay_average])
@@ -235,9 +258,170 @@ async def test_missing_rate_is_unconverted_and_left_out_of_totals(
     assert [t["currency"] for t in body["currency_totals"]] == ["JPY"]
 
 
+async def _fill_fee_rounding(session, asset) -> None:
+    await _row(session, asset, "buy", "3", "1", date(2025, 1, 1), fee="0.01", n=1)
+    for i in range(3):
+        await _row(session, asset, "sell", "1", "2", date(2026, 1, 1 + i), n=2 + i)
+
+
+async def test_rounding_is_accumulated_per_holding(
+    client, auth_headers, session, test_user, test_workspace
+):
+    # Cost 3.01, three sales of 1 @ 2: rounding each row alone loses the 0.01 fee.
+    asset = await _asset(session, test_user, test_workspace)
+    await _fill_fee_rounding(session, asset)
+    avg = await _report(client, auth_headers, method="average")
+    # running gains 0.996667, 1.993333, 2.99 round to 1.00, 1.99, 2.99
+    assert [D(s["gain"]) for s in avg["sales"]] == [D("1.00"), D("0.99"), D("1.00")]
+    assert [D(s["cost"]) for s in avg["sales"]] == [D("1.00"), D("1.01"), D("1.00")]
+    assert sum(D(s["gain"]) for s in avg["sales"]) == D("2.99")
+    fifo = await _report(client, auth_headers, method="fifo")
+    assert [D(s["cost"]) for s in fifo["sales"]] == [D("1.00"), D("1.01"), D("1.00")]
+    assert [D(s["gain"]) for s in fifo["sales"]] == [D("1.00"), D("0.99"), D("1.00")]
+    assert sum(D(s["cost"]) for s in fifo["sales"]) == D("3.01")
+    assert sum(D(s["gain"]) for s in fifo["sales"]) == D("2.99")
+    for body in (avg, fifo):
+        for s in body["sales"]:
+            assert D(s["gain"]) == D(s["proceeds"]) - D(s["cost"])
+        for s in fifo["sales"]:
+            assert sum(D(lot["cost"]) for lot in s["lots"]) == D(s["cost"])
+    txs = list((await session.execute(
+        select(AssetTransaction).where(AssetTransaction.asset_id == asset.id)
+    )).scalars())
+    assert _cents(_recompute(txs)["realized_gain"]) == D("2.99")
+
+
+async def test_fifo_lots_of_one_sale_add_up_to_the_row(
+    client, auth_headers, session, test_user, test_workspace
+):
+    asset = await _asset(session, test_user, test_workspace)
+    await _row(session, asset, "buy", "1", "10.005", date(2025, 1, 1), n=1)
+    await _row(session, asset, "buy", "1", "10.005", date(2025, 2, 1), n=2)
+    await _row(session, asset, "sell", "2", "20", date(2026, 1, 1), n=3)
+    (sale,) = (await _report(client, auth_headers))["sales"]
+    assert [D(lot["cost"]) for lot in sale["lots"]] == [D("10.01"), D("10.00")]
+    assert D(sale["cost"]) == D("20.01")
+
+
+@pytest.mark.parametrize("method", ["fifo", "average"])
+async def test_split_with_a_remainder_through_the_api(
+    client, auth_headers, session, test_user, test_workspace, method
+):
+    asset = await _asset(session, test_user, test_workspace)
+    await _row(session, asset, "buy", "1", "10", date(2025, 1, 1), n=1)
+    await _row(session, asset, "buy", "2", "10", date(2025, 2, 1), n=2)
+    session.add(AssetTransaction(
+        asset_id=asset.id, workspace_id=asset.workspace_id, kind="split", quantity=D("0"),
+        price=D("0"), fee=D("0"), date=date(2025, 3, 1), source="manual",
+        old_units=3, new_units=1, created_at=_T0 + timedelta(minutes=3),
+    ))
+    await session.commit()
+    await _row(session, asset, "sell", "1", "40", date(2026, 1, 1), n=4)
+    (sale,) = (await _report(client, auth_headers, method=method))["sales"]
+    assert (D(sale["units"]), D(sale["units_short"]), D(sale["proceeds"])) == (D("1"), D("0"), D("40"))
+
+
+async def test_approximate_rate_is_flagged(
+    client, auth_headers, session, eur_user, test_workspace
+):
+    _fx(session, "EUR", date(2025, 3, 3), "0.90")  # nothing stored for the sale day
+    asset = await _asset(session, eur_user, test_workspace, currency="USD")
+    await _row(session, asset, "buy", "10", "100", date(2025, 3, 3), n=1)
+    await _row(session, asset, "sell", "10", "120", date(2026, 3, 2), n=2)
+    body = await _report(client, auth_headers)
+    (sale,) = body["sales"]
+    assert sale["converted"] and sale["rate_approximate"] is True
+    assert body["approximate_count"] == 1
+    # the exact-rate test above: nothing approximate
+    assert (await _report(client, auth_headers, year=2025))["approximate_count"] == 0
+
+
+async def test_exact_rates_are_not_approximate(
+    client, auth_headers, session, eur_user, test_workspace
+):
+    _fx(session, "EUR", date(2025, 3, 3), "0.90")
+    _fx(session, "EUR", date(2026, 3, 2), "0.80")
+    asset = await _asset(session, eur_user, test_workspace, currency="USD")
+    await _row(session, asset, "buy", "10", "100", date(2025, 3, 3), n=1)
+    await _row(session, asset, "sell", "10", "120", date(2026, 3, 2), n=2)
+    body = await _report(client, auth_headers)
+    assert body["sales"][0]["rate_approximate"] is False and body["approximate_count"] == 0
+
+
+async def test_lowercase_currency_is_the_primary_one(
+    client, auth_headers, session, test_user, test_workspace
+):
+    asset = await _asset(session, test_user, test_workspace, currency="brl")
+    await _fill_case_one(session, asset)
+    body = await _report(client, auth_headers)
+    assert {s["currency"] for s in body["sales"]} == {"BRL"}
+    assert [t["currency"] for t in body["currency_totals"]] == ["BRL"]
+    assert body["unconverted_count"] == 0 and body["approximate_count"] == 0
+    assert D(body["gain_primary"]) == D("850")
+
+
+async def test_manual_foreign_sale_without_purchase_date_is_unconverted(
+    client, auth_headers, session, eur_user, test_workspace
+):
+    _fx(session, "EUR", date(2026, 7, 1), "0.80")
+    session.add(Asset(
+        id=uuid.uuid4(), user_id=eur_user.id, workspace_id=test_workspace.id, name="Flat",
+        type="real_estate", currency="USD", valuation_method="manual",
+        purchase_price=D("100"), sell_date=date(2026, 7, 1), sell_price=D("150"),
+    ))
+    await session.commit()
+    body = await _report(client, auth_headers)
+    (sale,) = body["sales"]
+    assert sale["converted"] is False and D(sale["gain"]) == D("50")
+    assert body["unconverted_count"] == 1
+
+
+async def test_sold_without_purchase_price_is_counted(
+    client, auth_headers, session, test_user, test_workspace, test_connection
+):
+    session.add(Asset(
+        id=uuid.uuid4(), user_id=test_user.id, workspace_id=test_workspace.id, name="Flat",
+        type="real_estate", currency="BRL", valuation_method="manual",
+        sell_date=date(2026, 7, 1), sell_price=D("150"),
+    ))
+    session.add(Asset(
+        id=uuid.uuid4(), user_id=test_user.id, workspace_id=test_workspace.id, name="Old",
+        type="real_estate", currency="BRL", valuation_method="manual",
+        sell_date=date(2024, 7, 1), sell_price=D("150"),
+    ))
+    await session.commit()
+    body = await _report(client, auth_headers)
+    assert body["sales"] == [] and body["excluded_no_cost"] == 1 and body["excluded_synced"] == 0
+
+
+async def test_synced_sold_holding_with_a_purchase_price_enters_by_the_manual_path(
+    client, auth_headers, session, test_user, test_workspace, test_connection
+):
+    await _asset(
+        session, test_user, test_workspace, name="SYNC", units=D("3"),
+        connection_id=test_connection.id, source="test", external_id="h-2",
+        purchase_price=D("90"), sell_date=date(2026, 7, 1), sell_price=D("100"),
+    )
+    body = await _report(client, auth_headers)
+    assert [(s["asset_name"], s["from_ledger"], D(s["gain"])) for s in body["sales"]] == [
+        ("SYNC", False, D("10"))
+    ]
+    assert body["excluded_synced"] == 0 and body["excluded_no_cost"] == 0
+
+
 async def test_oversell_rows_reach_the_report(
     client, auth_headers, session, test_user, test_workspace
 ):
+    # A sale with nothing held is a row with 0 units and a gain of minus its fee,
+    # the same as `_recompute` does; it is flagged through `units_short`.
+    nothing = await _asset(session, test_user, test_workspace, name="NONE")
+    await _row(session, nothing, "sell", "1", "10", date(2026, 1, 1), fee="2", n=0)
+    for method in ("fifo", "average"):
+        (row,) = (await _report(client, auth_headers, method=method))["sales"]
+        assert (D(row["units"]), D(row["units_short"])) == (D("0"), D("1"))
+        assert (D(row["proceeds"]), D(row["cost"]), D(row["gain"])) == (D("-2"), D("0"), D("-2"))
+    await session.delete(nothing)
+    await session.commit()
     asset = await _asset(session, test_user, test_workspace)
     await _row(session, asset, "buy", "5", "10", date(2026, 1, 1), n=1)
     await _row(session, asset, "sell", "8", "20", date(2026, 2, 1), n=2)

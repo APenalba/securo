@@ -39,12 +39,8 @@ from app.schemas.asset import (
     MarketSymbolQuote,
 )
 from app.schemas.realized_gains import RealizedGainsReport
-from app.services import (
-    asset_import_service,
-    asset_service,
-    asset_transaction_service,
-    realized_gains_service,
-)
+from app.services import asset_import_service, asset_service, asset_transaction_service
+from app.services import realized_gains_service
 
 logger = logging.getLogger(__name__)
 

@@ -28,6 +28,7 @@ class RealizedSaleRead(BaseModel):
     cost_primary: Optional[Decimal] = None
     gain_primary: Optional[Decimal] = None
     converted: bool
+    rate_approximate: bool = False
     from_ledger: bool
     lots: list[RealizedLotRead]
 
@@ -51,3 +52,5 @@ class RealizedGainsReport(BaseModel):
     currency_totals: list[RealizedCurrencyTotal]
     years: list[int]
     excluded_synced: int
+    excluded_no_cost: int = 0
+    approximate_count: int = 0
