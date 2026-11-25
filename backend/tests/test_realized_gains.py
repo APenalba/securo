@@ -538,3 +538,52 @@ async def test_access_token_needs_the_assets_scope(client, auth_headers, session
 async def test_validation(client, auth_headers):
     assert (await client.get(URL, params={"year": 2026, "method": "lifo"}, headers=auth_headers)).status_code == 422
     assert (await client.get(URL, headers=auth_headers)).status_code == 422
+
+
+@pytest.mark.parametrize("method", ["fifo", "average"])
+async def test_primary_total_is_the_sum_of_the_rows_in_the_primary_currency(
+    client, auth_headers, session, test_user, test_workspace, method
+):
+    # Bought 1 @ 0.998, sold 1 @ 1.004. Average cost rounds the gain (0.006 →
+    # 0.01, the cached realized gain); FIFO rounds the lot's cost and the
+    # proceeds (1.00 − 1.00). Either way the primary figures and the year's
+    # total are the row's own.
+    asset = await _asset(session, test_user, test_workspace, currency=test_user.primary_currency)
+    await _row(session, asset, "buy", "1", "0.998", date(2026, 1, 5), n=1)
+    await _row(session, asset, "sell", "1", "1.004", date(2026, 3, 5), n=2)
+    body = await _report(client, auth_headers, method=method)
+    (sale,) = body["sales"]
+    expected = D("0.01") if method == "average" else D("0.00")
+    assert (D(sale["gain"]), D(sale["gain_primary"])) == (expected, expected)
+    assert D(body["gain_primary"]) == expected
+
+
+async def test_primary_total_matches_the_rows_across_years(
+    client, auth_headers, session, test_user, test_workspace
+):
+    # Two buys of 1 @ 10.005 (20.01 in all) in 2024, one sold in 2025 and one in
+    # 2026. FIFO costs run 10.01 then 20.01, so 2026's row costs 10.00, gains
+    # 10.00, and the year's total says the same.
+    asset = await _asset(session, test_user, test_workspace, currency=test_user.primary_currency)
+    await _row(session, asset, "buy", "1", "10.005", date(2024, 1, 5), n=1)
+    await _row(session, asset, "buy", "1", "10.005", date(2024, 2, 5), n=2)
+    await _row(session, asset, "sell", "1", "20", date(2025, 3, 5), n=3)
+    await _row(session, asset, "sell", "1", "20", date(2026, 3, 5), n=4)
+    body = await _report(client, auth_headers)
+    (sale,) = body["sales"]
+    assert (D(sale["cost"]), D(sale["gain"])) == (D("10.00"), D("10.00"))
+    assert (D(body["cost_primary"]), D(body["gain_primary"])) == (D("10.00"), D("10.00"))
+    assert [D(lot["cost_primary"]) for lot in sale["lots"]] == [D("10.00")]
+
+
+async def test_manual_sale_without_a_sale_price_is_counted_as_left_out(
+    client, auth_headers, session, test_user, test_workspace
+):
+    session.add(Asset(
+        id=uuid.uuid4(), user_id=test_user.id, workspace_id=test_workspace.id, name="Car",
+        type="vehicle", currency="BRL", valuation_method="manual",
+        purchase_date=date(2020, 5, 1), purchase_price=D("30000"), sell_date=date(2026, 7, 1),
+    ))
+    await session.commit()
+    body = await _report(client, auth_headers)
+    assert body["sales"] == [] and body["excluded_no_cost"] == 1

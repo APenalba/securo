@@ -246,7 +246,6 @@ function SaleDetails({
   const foreign = !sameCurrency(sale.currency, primary)
   const shortUnits = toNumber(sale.units_short)
   const lots = showLots ? sale.lots : []
-  const unitsWord = t('assets.unitsShort')
   if (lots.length === 0 && shortUnits <= 0) return null
 
   return (
@@ -257,7 +256,7 @@ function SaleDetails({
             const cost = money(lot.cost, sale.currency)
             const text =
               lot.units != null
-                ? t('assets.realized.lot', { date: day(lot.acquired_on), units: `${units(lot.units)} ${unitsWord}`, cost })
+                ? t('assets.realized.lot', { date: day(lot.acquired_on), units: units(lot.units), cost })
                 : t('assets.realized.lotNoUnits', { date: day(lot.acquired_on), cost })
             return (
               <li key={i}>

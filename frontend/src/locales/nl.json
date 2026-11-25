@@ -2413,7 +2413,7 @@
       "disclaimer": "Alleen ter informatie, geen belastingadvies. De terugkoopregel van twee maanden en andere lokale regels worden niet toegepast; controleer de cijfers aan de hand van de regels die voor jou gelden.",
       "salesIn": "Verkopen in {{currency}}",
       "lotNoUnits": "Gekocht op {{date}} voor {{cost}}",
-      "excludedNoCost": "In {{year}} verkochte posities zonder aankoopprijs, weggelaten uit dit rapport: {{count}}.",
+      "excludedNoCost": "In {{year}} verkochte posities zonder aankoop- of verkoopprijs, weggelaten uit dit rapport: {{count}}.",
       "rateApproximate": "Omgerekend tegen de koers van de dichtstbijzijnde opgeslagen datum",
       "approximateNote": "Verkopen omgerekend tegen de koers van de dichtstbijzijnde opgeslagen datum, omdat er voor die dag geen koers was opgeslagen: {{count}}."
     }

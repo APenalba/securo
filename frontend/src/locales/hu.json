@@ -2411,7 +2411,7 @@
       "disclaimer": "Csak tájékoztató jellegű, nem adótanácsadás. Nem alkalmazza a kéthónapos visszavásárlási szabályt és más helyi szabályokat; ellenőrizd az összegeket a rád vonatkozó szabályok szerint.",
       "salesIn": "Eladások {{currency}}-ban",
       "lotNoUnits": "Vásárolva {{date}}: {{cost}}",
-      "excludedNoCost": "{{year}}-ben eladott pozíciók vételár nélkül, kihagyva ebből a jelentésből: {{count}}.",
+      "excludedNoCost": "{{year}}-ben eladott pozíciók vételár vagy eladási ár nélkül, kihagyva ebből a jelentésből: {{count}}.",
       "rateApproximate": "A legközelebbi tárolt dátum árfolyamán átváltva",
       "approximateNote": "A legközelebbi tárolt dátum árfolyamán átváltott eladások, mert arra a napra nem volt tárolt árfolyam: {{count}}."
     }

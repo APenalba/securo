@@ -2561,7 +2561,7 @@
       "disclaimer": "Pouze informativní, nejde o daňové poradenství. Neuplatňuje pravidlo zpětného nákupu do dvou měsíců ani jiná místní pravidla; údaje si ověřte podle pravidel, která se vás týkají.",
       "salesIn": "Prodeje v {{currency}}",
       "lotNoUnits": "Koupeno {{date}} za {{cost}}",
-      "excludedNoCost": "Pozice prodané v roce {{year}} bez nákupní ceny, vynechané z tohoto přehledu: {{count}}.",
+      "excludedNoCost": "Pozice prodané v roce {{year}} bez nákupní nebo prodejní ceny, vynechané z tohoto přehledu: {{count}}.",
       "rateApproximate": "Přepočteno kurzem z nejbližšího uloženého data",
       "approximateNote": "Prodeje přepočtené kurzem z nejbližšího uloženého data, protože pro daný den nebyl uložen kurz: {{count}}."
     }

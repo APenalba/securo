@@ -83,8 +83,8 @@ describe('AssetRealizedGains', () => {
     // Sale row and total row both show the converted gain.
     expect(screen.getAllByText('€800.00').length).toBeGreaterThanOrEqual(2)
     // FIFO lots are listed under the sale.
-    expect(screen.getByText(/Bought .*: 10 units for €1,000\.00/)).toBeInTheDocument()
-    expect(screen.getByText(/Bought .*: 5 units for €600\.00/)).toBeInTheDocument()
+    expect(screen.getByText(/Bought .*: 10 for €1,000\.00/)).toBeInTheDocument()
+    expect(screen.getByText(/Bought .*: 5 for €600\.00/)).toBeInTheDocument()
     expect(screen.getByText('Total in EUR')).toBeInTheDocument()
     // A currency other than the primary gets its own native subtotal; the primary doesn't.
     expect(screen.getByText('Sales in JPY')).toBeInTheDocument()
@@ -137,7 +137,7 @@ describe('AssetRealizedGains', () => {
     )
     renderWithProviders(<AssetRealizedGains />)
 
-    expect(await screen.findByText(/: 10 units for \$1,000\.00 \(€900\.00\)/)).toBeInTheDocument()
+    expect(await screen.findByText(/: 10 for \$1,000\.00 \(€900\.00\)/)).toBeInTheDocument()
     const noUnits = screen.getByText(/for \$500\.00 \(€450\.00\)/)
     expect(noUnits.textContent).not.toMatch(/—|units/)
     // Only foreign currencies get a "Sales in" subtotal, even when it is the only one.
@@ -159,12 +159,12 @@ describe('AssetRealizedGains', () => {
     expect(screen.getByText(/nearest stored date, as no rate was stored for the day: 1\./)).toBeInTheDocument()
   })
 
-  it('names holdings left out for having no purchase price', async () => {
+  it('names holdings left out for having no purchase or sale price', async () => {
     api.assets.realizedGains.mockResolvedValue(report({ excluded_no_cost: 2 }))
     renderWithProviders(<AssetRealizedGains />)
 
     expect(
-      await screen.findByText(`Holdings sold in ${YEAR} with no purchase price, left out of this report: 2.`),
+      await screen.findByText(`Holdings sold in ${YEAR} with no purchase or sale price, left out of this report: 2.`),
     ).toBeInTheDocument()
   })
 
@@ -207,7 +207,7 @@ describe('AssetRealizedGains', () => {
     await waitFor(() => expect(api.assets.realizedGains).toHaveBeenCalledWith(YEAR, 'average'))
     expect(localStorage.getItem('securo:assets:realizedMethod')).toBe('average')
     // Lots are a FIFO-only detail.
-    await waitFor(() => expect(screen.queryByText(/Bought .*: 10 units for/)).not.toBeInTheDocument())
+    await waitFor(() => expect(screen.queryByText(/Bought .*: 10 for/)).not.toBeInTheDocument())
   })
 
   it('hides every amount in privacy mode', async () => {

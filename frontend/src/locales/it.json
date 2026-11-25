@@ -2420,7 +2420,7 @@
       "disclaimer": "Solo a scopo informativo, non è consulenza fiscale. Non applica la regola del riacquisto entro due mesi né altre norme locali; verifica i valori con le regole che ti riguardano.",
       "salesIn": "Vendite in {{currency}}",
       "lotNoUnits": "Acquistato il {{date}} per {{cost}}",
-      "excludedNoCost": "Posizioni vendute nel {{year}} senza prezzo d'acquisto, escluse da questo rapporto: {{count}}.",
+      "excludedNoCost": "Posizioni vendute nel {{year}} senza prezzo d'acquisto o di vendita, escluse da questo rapporto: {{count}}.",
       "rateApproximate": "Convertito al cambio della data memorizzata più vicina",
       "approximateNote": "Vendite convertite al cambio della data memorizzata più vicina, perché per quel giorno non c'era un cambio memorizzato: {{count}}."
     }

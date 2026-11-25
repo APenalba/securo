@@ -1,9 +1,10 @@
 """Realized gains by year, from the buy/sell ledger (FIFO or average cost).
 
 Read-only: everything is replayed from the ledger on request, nothing is
-stored. Rounding to cents is done on the running totals of each holding, so a
-holding's rows add up to the cent (and to its cached `realized_gain`). The average-cost replay mirrors `asset_transaction_service._recompute`
-exactly, so the unrounded gains add up to the holding's cached `realized_gain`.
+stored. The average-cost replay mirrors `asset_transaction_service._recompute`
+exactly, and rounding to cents is done on each holding's running totals, so
+with average cost a holding's rows add up, to the cent, to its cached
+`realized_gain`.
 """
 import uuid
 from dataclasses import dataclass, field
@@ -186,23 +187,23 @@ class _Rates:
 
     def __init__(self, session: AsyncSession, primary: str):
         self._session = session
-        self._primary = primary
+        self.primary = primary
         self._cache: dict[tuple[str, date], tuple[Optional[Decimal], bool]] = {}
 
     async def rate(self, currency: str, on: Optional[date]) -> tuple[Optional[Decimal], bool]:
         """(rate to the primary currency or None, whether it is approximate)."""
-        if currency == self._primary:
+        if currency == self.primary:
             return Decimal("1"), False
         if on is None:
             return None, False
         key = (currency, on)
         if key not in self._cache:
             _, rate = await fx_rate_service.convert_or_none(
-                self._session, Decimal("1"), currency, self._primary, on
+                self._session, Decimal("1"), currency, self.primary, on
             )
             approximate = False
             if rate is not None:
-                for side in (currency, self._primary):
+                for side in (currency, self.primary):
                     if side != "USD" and await fx_rate_service._get_exact_date_rate(
                         self._session, side, on
                     ) is None:
@@ -233,6 +234,50 @@ class _Running:
         return step
 
 
+def _lot_read(lot: LotUse, cost: Decimal, cost_primary: Optional[Decimal]) -> RealizedLotRead:
+    return RealizedLotRead(
+        acquired_on=lot.acquired_on,
+        units=_units(lot.units) if lot.units is not None else None,
+        cost=cost,
+        cost_primary=cost_primary,
+    )
+
+
+def _row(
+    holding: _Holding,
+    sale: SaleResult,
+    currency: str,
+    proceeds: Decimal,
+    cost: Decimal,
+    gain: Decimal,
+    proceeds_primary: Optional[Decimal],
+    cost_primary: Optional[Decimal],
+    gain_primary: Optional[Decimal],
+    approximate: bool,
+    lots: list[RealizedLotRead],
+) -> RealizedSaleRead:
+    converted = gain_primary is not None
+    return RealizedSaleRead(
+        asset_id=holding.asset.id,
+        asset_name=holding.asset.name,
+        ticker=holding.asset.ticker,
+        currency=currency,
+        sold_on=sale.sold_on,
+        units=_units(sale.units) if sale.units is not None else None,
+        units_short=_units(sale.units_short),
+        proceeds=proceeds,
+        cost=cost,
+        gain=gain,
+        proceeds_primary=proceeds_primary,
+        cost_primary=cost_primary,
+        gain_primary=gain_primary,
+        converted=converted,
+        rate_approximate=converted and approximate,
+        from_ledger=holding.from_ledger,
+        lots=lots,
+    )
+
+
 async def _holding_rows(
     holding: _Holding, year: int, method: Method, rates: _Rates
 ) -> list[RealizedSaleRead]:
@@ -256,6 +301,18 @@ async def _holding_rows(
         if sale.sold_on.year != year:
             continue
 
+        if currency == rates.primary:
+            # Already in the primary currency: the native figures are the
+            # primary ones, so the year's total is the sum of the rows shown.
+            rows.append(
+                _row(
+                    holding, sale, currency, proceeds, cost, gain,
+                    proceeds, cost, gain, False,
+                    [_lot_read(lot, lot_cost, lot_cost) for lot, lot_cost in zip(sale.lots, lot_costs)],
+                )
+            )
+            continue
+
         approximate = False
         sale_rate, approx = await rates.rate(currency, sale.sold_on)
         approximate = approximate or approx
@@ -272,39 +329,16 @@ async def _holding_rows(
                 cost_primary = None
             elif cost_primary is not None:
                 cost_primary += lot_primary
-            lot_reads.append(
-                RealizedLotRead(
-                    acquired_on=lot.acquired_on,
-                    units=_units(lot.units) if lot.units is not None else None,
-                    cost=lot_cost,
-                    cost_primary=lot_primary,
-                )
-            )
+            lot_reads.append(_lot_read(lot, lot_cost, lot_primary))
         gain_primary = (
             proceeds_primary - cost_primary
             if proceeds_primary is not None and cost_primary is not None
             else None
         )
-        converted = gain_primary is not None
         rows.append(
-            RealizedSaleRead(
-                asset_id=asset.id,
-                asset_name=asset.name,
-                ticker=asset.ticker,
-                currency=currency,
-                sold_on=sale.sold_on,
-                units=_units(sale.units) if sale.units is not None else None,
-                units_short=_units(sale.units_short),
-                proceeds=proceeds,
-                cost=cost,
-                gain=gain,
-                proceeds_primary=proceeds_primary,
-                cost_primary=cost_primary,
-                gain_primary=gain_primary,
-                converted=converted,
-                rate_approximate=converted and approximate,
-                from_ledger=holding.from_ledger,
-                lots=lot_reads,
+            _row(
+                holding, sale, currency, proceeds, cost, gain,
+                proceeds_primary, cost_primary, gain_primary, approximate, lot_reads,
             )
         )
     return rows
@@ -361,7 +395,7 @@ async def get_realized_gains(
                 sales = []
                 if (
                     asset.sell_date is not None
-                    and asset.purchase_price is None
+                    and (asset.purchase_price is None or asset.sell_price is None)
                     and asset.sell_date.year == year
                 ):
                     excluded_no_cost += 1
@@ -387,9 +421,9 @@ async def get_realized_gains(
         method=method,
         primary_currency=primary,
         sales=sales_out,
-        proceeds_primary=sum((s.proceeds_primary or _ZERO for s in converted), _ZERO),
-        cost_primary=sum((s.cost_primary or _ZERO for s in converted), _ZERO),
-        gain_primary=sum((s.gain_primary or _ZERO for s in converted), _ZERO),
+        proceeds_primary=_cents(sum((s.proceeds_primary or _ZERO for s in converted), _ZERO)),
+        cost_primary=_cents(sum((s.cost_primary or _ZERO for s in converted), _ZERO)),
+        gain_primary=_cents(sum((s.gain_primary or _ZERO for s in converted), _ZERO)),
         unconverted_count=len(sales_out) - len(converted),
         approximate_count=sum(1 for s in converted if s.rate_approximate),
         currency_totals=[

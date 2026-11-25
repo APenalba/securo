@@ -2411,7 +2411,7 @@
       "disclaimer": "For information only, not tax advice. It doesn't apply the two-month repurchase rule or any other local rule, so check the figures against the rules that apply to you.",
       "salesIn": "Sales in {{currency}}",
       "lotNoUnits": "Bought {{date}} for {{cost}}",
-      "excludedNoCost": "Holdings sold in {{year}} with no purchase price, left out of this report: {{count}}.",
+      "excludedNoCost": "Holdings sold in {{year}} with no purchase or sale price, left out of this report: {{count}}.",
       "rateApproximate": "Converted at the rate of the nearest stored date",
       "approximateNote": "Sales converted at the rate of the nearest stored date, as no rate was stored for the day: {{count}}."
     }

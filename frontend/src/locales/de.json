@@ -2412,7 +2412,7 @@
       "disclaimer": "Nur zur Information, keine Steuerberatung. Die Zwei-Monats-Regel beim Rückkauf und andere lokale Vorschriften werden nicht berücksichtigt; prüfe die Zahlen anhand der für dich geltenden Regeln.",
       "salesIn": "Verkäufe in {{currency}}",
       "lotNoUnits": "Gekauft am {{date}} für {{cost}}",
-      "excludedNoCost": "Im Jahr {{year}} verkaufte Positionen ohne Kaufpreis, in diesem Bericht nicht enthalten: {{count}}.",
+      "excludedNoCost": "Im Jahr {{year}} verkaufte Positionen ohne Kauf- oder Verkaufspreis, in diesem Bericht nicht enthalten: {{count}}.",
       "rateApproximate": "Zum Kurs des nächstgelegenen gespeicherten Datums umgerechnet",
       "approximateNote": "Verkäufe, die zum Kurs des nächstgelegenen gespeicherten Datums umgerechnet wurden, weil für den Tag kein Kurs gespeichert war: {{count}}."
     }

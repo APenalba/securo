@@ -2420,7 +2420,7 @@
       "disclaimer": "Solo informativo, no es asesoramiento fiscal. No aplica la regla de recompra de dos meses ni otras normas locales, así que contrasta las cifras con las normas que te afecten.",
       "salesIn": "Ventas en {{currency}}",
       "lotNoUnits": "Comprado el {{date}} por {{cost}}",
-      "excludedNoCost": "Posiciones vendidas en {{year}} sin precio de compra, excluidas de este informe: {{count}}.",
+      "excludedNoCost": "Posiciones vendidas en {{year}} sin precio de compra o de venta, excluidas de este informe: {{count}}.",
       "rateApproximate": "Convertido al tipo de la fecha almacenada más cercana",
       "approximateNote": "Ventas convertidas al tipo de la fecha almacenada más cercana, por no haber tipo guardado para ese día: {{count}}."
     }

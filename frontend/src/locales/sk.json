@@ -2545,7 +2545,7 @@
       "disclaimer": "Len informatívne, nejde o daňové poradenstvo. Neuplatňuje pravidlo spätného nákupu do dvoch mesiacov ani iné miestne pravidlá; údaje si overte podľa pravidiel, ktoré sa vás týkajú.",
       "salesIn": "Predaje v {{currency}}",
       "lotNoUnits": "Kúpené {{date}} za {{cost}}",
-      "excludedNoCost": "Pozície predané v roku {{year}} bez nákupnej ceny, vynechané z tohto prehľadu: {{count}}.",
+      "excludedNoCost": "Pozície predané v roku {{year}} bez nákupnej alebo predajnej ceny, vynechané z tohto prehľadu: {{count}}.",
       "rateApproximate": "Prepočítané kurzom z najbližšieho uloženého dátumu",
       "approximateNote": "Predaje prepočítané kurzom z najbližšieho uloženého dátumu, pretože pre daný deň nebol uložený kurz: {{count}}."
     }

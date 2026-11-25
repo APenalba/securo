@@ -2420,7 +2420,7 @@
       "disclaimer": "À titre informatif uniquement, ce n'est pas un conseil fiscal. Il n'applique pas la règle de rachat sous deux mois ni d'autres règles locales ; vérifiez les chiffres selon les règles qui vous concernent.",
       "salesIn": "Ventes en {{currency}}",
       "lotNoUnits": "Acheté le {{date}} pour {{cost}}",
-      "excludedNoCost": "Positions vendues en {{year}} sans prix d'achat, exclues de ce rapport : {{count}}.",
+      "excludedNoCost": "Positions vendues en {{year}} sans prix d'achat ou de vente, exclues de ce rapport : {{count}}.",
       "rateApproximate": "Converti au taux de la date enregistrée la plus proche",
       "approximateNote": "Ventes converties au taux de la date enregistrée la plus proche, faute de taux enregistré pour le jour : {{count}}."
     }

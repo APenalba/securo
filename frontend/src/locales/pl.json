@@ -2518,7 +2518,7 @@
       "disclaimer": "Tylko informacyjnie, to nie jest doradztwo podatkowe. Nie stosuje reguły odkupu w ciągu dwóch miesięcy ani innych przepisów lokalnych; sprawdź kwoty według zasad, które Cię dotyczą.",
       "salesIn": "Sprzedaże w {{currency}}",
       "lotNoUnits": "Kupiono {{date}} za {{cost}}",
-      "excludedNoCost": "Pozycje sprzedane w {{year}} bez ceny zakupu, pominięte w tym raporcie: {{count}}.",
+      "excludedNoCost": "Pozycje sprzedane w {{year}} bez ceny zakupu lub sprzedaży, pominięte w tym raporcie: {{count}}.",
       "rateApproximate": "Przeliczono po kursie z najbliższej zapisanej daty",
       "approximateNote": "Sprzedaże przeliczone po kursie z najbliższej zapisanej daty, bo dla tego dnia nie zapisano kursu: {{count}}."
     }
